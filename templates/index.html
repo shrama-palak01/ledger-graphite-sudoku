@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger &amp; Graphite — A Sudoku Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ===== Header : notebook cover strip ===== -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="eyebrow">No. 09 &middot; Logic Puzzle</span>
+      <h1>Ledger &amp; Graphite</h1>
+      <p class="subtitle">A Sudoku Notebook</p>
+    </div>
+    <div class="masthead-right">
+      <div class="ticket" id="timer-ticket">
+        <span class="ticket-label">Time Elapsed</span>
+        <span class="ticket-value" id="timer">00:00</span>
+      </div>
+      <div class="ticket">
+        <span class="ticket-label">Mistakes</span>
+        <span class="ticket-value" id="mistake-count">0 / 3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Toolbar ===== -->
+  <section class="toolbar">
+    <div class="toolbar-group">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+        <option value="expert">Expert</option>
+      </select>
+      <button class="btn btn-primary" id="new-game-btn">New Puzzle</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn" id="undo-btn" title="Undo">&#8630; Undo</button>
+      <button class="btn" id="erase-btn" title="Erase selected cell">Erase</button>
+      <button class="btn" id="notes-btn" title="Toggle pencil notes">Notes: Off</button>
+      <button class="btn" id="hint-btn" title="Reveal one cell">Hint</button>
+      <button class="btn" id="check-btn" title="Check your progress">Check</button>
+      <button class="btn btn-danger" id="solve-btn" title="Reveal the full solution">Solve</button>
+    </div>
+  </section>
+
+  <!-- ===== Main play area ===== -->
+  <main class="play-area">
+
+    <div class="board-wrap">
+      <div id="board" class="board" aria-label="Sudoku board"></div>
+
+      <!-- wax seal stamp, hidden until solved -->
+      <div class="seal" id="win-seal">
+        <span>Solved</span>
+      </div>
+    </div>
+
+    <!-- Number pad -->
+    <div class="numpad" id="numpad">
+      <button class="num-btn" data-num="1">1</button>
+      <button class="num-btn" data-num="2">2</button>
+      <button class="num-btn" data-num="3">3</button>
+      <button class="num-btn" data-num="4">4</button>
+      <button class="num-btn" data-num="5">5</button>
+      <button class="num-btn" data-num="6">6</button>
+      <button class="num-btn" data-num="7">7</button>
+      <button class="num-btn" data-num="8">8</button>
+      <button class="num-btn" data-num="9">9</button>
+    </div>
+
+  </main>
+
+  <footer class="colophon">
+    <p>Every grid is generated fresh and solved uniquely — set your pencil down, take your time.</p>
+  </footer>
+
+</div>
+
+<!-- Toast for messages -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
